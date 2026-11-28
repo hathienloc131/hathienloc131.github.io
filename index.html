@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c62828">
 <title>Thien-Loc Ha - Homepage</title>
 <meta name="description" content="Thien-Loc Ha, Foundation AI Engineer at VinRobotics. Imitation learning and Vision-Language-Action models for real-world robot manipulation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,22 +11,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#ffffff; --fg:#121317; --text:#45474d; --muted:#74777e; --line:#e6e8ec;
-    --chip:#d4d7de; --link:#0b57d0; --soft:#f1f4fa; --btn:#121317; --btn-fg:#ffffff;
+    --bg:#ffffff; --fg:#121317; --text:#45474d; --muted:#74777e; --line:#ece6e6;
+    --chip:#e2d6d6; --link:#c62828; --soft:#fdf1f1; --btn:#121317; --btn-fg:#ffffff;
+    --grad:linear-gradient(120deg,#b71c1c 0%,#e53935 45%,#ff7a59 100%);
+    --grad-soft:linear-gradient(120deg,#fde8e8 0%,#fff1ec 100%);
+    --glow1:rgba(229,57,53,.10); --glow2:rgba(255,122,89,.10);
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#121317; --fg:#eceef2; --text:#b8bbc2; --muted:#8b8f97; --line:#262931;
-      --chip:#3a3e48; --link:#8ab4f8; --soft:#1b1e25; --btn:#eceef2; --btn-fg:#121317;
+      --bg:#141012; --fg:#f1ecec; --text:#c2b8b9; --muted:#958a8c; --line:#2c2325;
+      --chip:#45363a; --link:#ff8a80; --soft:#221a1c; --btn:#f1ecec; --btn-fg:#141012;
+      --grad:linear-gradient(120deg,#ff5252 0%,#ff6e5e 45%,#ffab91 100%);
+      --grad-soft:linear-gradient(120deg,#2a1719 0%,#2b1d18 100%);
+      --glow1:rgba(255,82,82,.12); --glow2:rgba(255,138,101,.08);
     }
   }
   :root[data-theme="dark"]{
-    --bg:#121317; --fg:#eceef2; --text:#b8bbc2; --muted:#8b8f97; --line:#262931;
-    --chip:#3a3e48; --link:#8ab4f8; --soft:#1b1e25; --btn:#eceef2; --btn-fg:#121317;
+    --bg:#141012; --fg:#f1ecec; --text:#c2b8b9; --muted:#958a8c; --line:#2c2325;
+    --chip:#45363a; --link:#ff8a80; --soft:#221a1c; --btn:#f1ecec; --btn-fg:#141012;
+    --grad:linear-gradient(120deg,#ff5252 0%,#ff6e5e 45%,#ffab91 100%);
+    --grad-soft:linear-gradient(120deg,#2a1719 0%,#2b1d18 100%);
+    --glow1:rgba(255,82,82,.12); --glow2:rgba(255,138,101,.08);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.55;
+  body{margin:0;background:
+      radial-gradient(900px 520px at 100% 0%,var(--glow1),transparent 70%),
+      radial-gradient(700px 520px at 0% 100%,var(--glow2),transparent 70%) fixed,
+      var(--bg);background-attachment:fixed;color:var(--fg);font-size:15px;line-height:1.55;
     font-family:"Google Sans Flex","Google Sans","Inter",Arial,Helvetica,sans-serif;
     -webkit-font-smoothing:antialiased}
   a{color:var(--link);text-decoration:none}
@@ -35,8 +48,10 @@
   /* top nav */
   .masthead{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
     backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .masthead::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .masthead__inner{max-width:1180px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:36px}
-  .masthead__brand{font-weight:500;font-size:16px;color:var(--fg)}
+  .masthead__brand{font-weight:600;font-size:16px}
   .masthead nav{display:flex;gap:24px;flex:1;overflow-x:auto}
   .masthead nav a{color:var(--fg);font-size:14px;white-space:nowrap}
   .theme-btn{border:1px solid var(--chip);background:transparent;color:var(--fg);border-radius:999px;
@@ -45,9 +60,9 @@
   /* layout */
   .layout{max-width:1180px;margin:0 auto;padding:36px 24px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
   .sidebar{position:sticky;top:92px;align-self:start}
-  .avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;
-    box-shadow:0 4px 18px rgba(20,30,60,.14)}
-  .sidebar h2{font-size:26px;font-weight:450;margin:16px 0 8px;letter-spacing:-.01em}
+  .avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;padding:4px;
+    background:var(--grad);box-shadow:0 8px 26px rgba(198,40,40,.22)}
+  .sidebar h2{font-size:26px;font-weight:500;width:fit-content;margin:16px 0 8px;letter-spacing:-.01em}
   .org{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text);margin:3px 0}
   .org .dot{width:14px;height:14px;border-radius:4px;flex:none;display:inline-flex;align-items:center;justify-content:center;
     font-size:9px;font-weight:700;color:#fff}
@@ -63,34 +78,38 @@
   main p{color:var(--fg);font-size:16.5px;line-height:1.65;margin:0 0 14px}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:500}
-  .btn--dark{background:var(--btn);color:var(--btn-fg)}
-  .btn--ghost{border:1px solid var(--chip);color:var(--fg)}
+  .btn--dark{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(198,40,40,.25)}
+  .btn--ghost{border:1px solid var(--chip);color:var(--fg);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+  .btn--ghost:hover{border-color:var(--link);color:var(--link)}
   .btn:hover{text-decoration:none;opacity:.9}
   section{scroll-margin-top:76px}
-  h1.section-title{font-size:30px;font-weight:450;letter-spacing:-.015em;margin:56px 0 10px}
+  h1.section-title{font-size:30px;font-weight:500;letter-spacing:-.015em;margin:56px 0 10px;width:fit-content;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .legend{font-size:13px;color:var(--muted);margin:0 0 8px}
 
   .pub{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
   .pub:last-of-type{border-bottom:0}
   .pub__media{position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#fff;
-    border:1px solid var(--line)}
+    border:1px solid var(--line);transition:box-shadow .25s,border-color .25s}
+  .pub__media:hover{border-color:color-mix(in srgb,var(--link) 45%,transparent);box-shadow:0 8px 22px rgba(198,40,40,.16)}
   .pub__media img,.pub__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
   .pub__media video{object-fit:cover;opacity:0;background:#000}
   .pub__media.playing video{opacity:1}
-  .demo-badge{position:absolute;left:8px;bottom:8px;font-size:11.5px;font-weight:500;color:#fff;background:rgba(18,19,23,.72);
+  .demo-badge{position:absolute;left:8px;bottom:8px;font-size:11.5px;font-weight:500;color:#fff;background:var(--grad);
     padding:2px 8px;border-radius:999px;transition:opacity .25s}
   .pub__media.playing .demo-badge{opacity:0}
-  .year{font-size:15px;font-weight:500;color:var(--muted);margin:22px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .year{font-size:15px;font-weight:600;color:var(--link);margin:22px 0 0;padding-bottom:6px;position:relative;border-bottom:1px solid var(--line)}
+  .year::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:2px;border-radius:2px;background:var(--grad)}
   .pub__title{font-size:17px;font-weight:500;line-height:1.35;color:var(--fg);margin:0 0 4px}
   .pub__authors{font-size:14.5px;color:var(--text);margin:0 0 8px;line-height:1.5}
-  .pub__authors strong{color:var(--fg);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px}
-  .venue{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:3px 10px;
+  .pub__authors strong{color:var(--fg);text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px}
+  .venue{display:inline-flex;align-items:center;gap:6px;background:var(--grad-soft);border-radius:999px;padding:3px 10px;
     font-size:12.5px;font-weight:500;color:var(--fg);margin-bottom:10px}
   .venue .award{color:var(--link)}
   .venue .award::before{content:"·";color:var(--muted);margin-right:6px}
   .chips{display:flex;flex-wrap:wrap;gap:7px}
   .chip{border:1px solid var(--chip);border-radius:999px;padding:4px 13px;font-size:13.5px;color:var(--fg)}
-  .chip:hover{text-decoration:none;background:var(--soft)}
+  .chip:hover{text-decoration:none;background:var(--soft);border-color:var(--link);color:var(--link)}
 
   .rows{list-style:none;margin:0;padding:0}
   .row{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
@@ -107,7 +126,7 @@
   .honors li{margin:7px 0;font-size:15px;color:var(--fg)}
   .honors .yr{color:var(--muted);font-size:13px;margin-left:6px}
 
-  .cv-card{margin-top:56px;border-radius:18px;background:var(--soft);padding:24px 26px;display:flex;
+  .cv-card{margin-top:56px;border-radius:18px;background:var(--grad-soft);border:1px solid color-mix(in srgb,var(--link) 18%,transparent);padding:24px 26px;display:flex;
     justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
   .cv-card h3{margin:0;font-size:20px;font-weight:500}
   .cv-card p{margin:4px 0 0;font-size:14px;color:var(--text)}
@@ -135,7 +154,7 @@
 
 <header class="masthead">
   <div class="masthead__inner">
-    <a class="masthead__brand" href="#about-me" style="color:var(--fg)">Homepage</a>
+    <a class="masthead__brand grad-text" href="#about-me">Homepage</a>
     <nav>
       <a href="#about-me">About Me</a>
       <a href="#publications">Publications</a>
@@ -156,7 +175,7 @@
   <aside class="sidebar">
     <img class="avatar" src="images/avatar.jpg" alt="Thien-Loc Ha">
     <div>
-      <h2>Thien-Loc Ha</h2>
+      <h2 class="grad-text">Thien-Loc Ha</h2>
       <div class="org"><span class="dot" style="background:#d6202f">V</span>VinRobotics</div>
       <div class="org"><span class="dot" style="background:#0a5aa8">U</span>HCMUS, VNU-HCM</div>
     </div>
