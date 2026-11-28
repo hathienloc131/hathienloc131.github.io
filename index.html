@@ -1,291 +1,432 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
+<title>Thien-Loc Ha - Homepage</title>
+<meta name="description" content="Thien-Loc Ha, Foundation AI Engineer at VinRobotics. Imitation learning and Vision-Language-Action models for real-world robot manipulation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf9f6; --surface:#ffffff; --fg:#1b1b1a; --muted:#5f5d57; --faint:#8c8a82;
-    --border:#e7e4dd; --hair:#efece6; --accent:#3a5e8c; --accent-soft:#eef3f9;
+    --bg:#ffffff; --fg:#121317; --text:#45474d; --muted:#74777e; --line:#e6e8ec;
+    --chip:#d4d7de; --link:#0b57d0; --soft:#f1f4fa; --btn:#121317; --btn-fg:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#121317; --fg:#eceef2; --text:#b8bbc2; --muted:#8b8f97; --line:#262931;
+      --chip:#3a3e48; --link:#8ab4f8; --soft:#1b1e25; --btn:#eceef2; --btn-fg:#121317;
+    }
   }
   :root[data-theme="dark"]{
-    --bg:#15161a; --surface:#1c1e24; --fg:#e9e7e1; --muted:#a6a39b; --faint:#75736c;
-    --border:#2b2e36; --hair:#23252b; --accent:#8fb4e2; --accent-soft:#1f2733;
+    --bg:#121317; --fg:#eceef2; --text:#b8bbc2; --muted:#8b8f97; --line:#262931;
+    --chip:#3a3e48; --link:#8ab4f8; --soft:#1b1e25; --btn:#eceef2; --btn-fg:#121317;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--fg);font-size:17px;
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    -webkit-font-smoothing:antialiased;transition:background .35s ease,color .35s ease}
-  a{color:inherit}
+  body{margin:0;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.55;
+    font-family:"Google Sans Flex","Google Sans","Inter",Arial,Helvetica,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600}
+
+  /* top nav */
+  .masthead{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .masthead__inner{max-width:1180px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:36px}
+  .masthead__brand{font-weight:500;font-size:16px;color:var(--fg)}
+  .masthead nav{display:flex;gap:24px;flex:1;overflow-x:auto}
+  .masthead nav a{color:var(--fg);font-size:14px;white-space:nowrap}
+  .theme-btn{border:1px solid var(--chip);background:transparent;color:var(--fg);border-radius:999px;
+    width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+
+  /* layout */
+  .layout{max-width:1180px;margin:0 auto;padding:36px 24px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+  .sidebar{position:sticky;top:92px;align-self:start}
+  .avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;
+    box-shadow:0 4px 18px rgba(20,30,60,.14)}
+  .sidebar h2{font-size:26px;font-weight:450;margin:16px 0 8px;letter-spacing:-.01em}
+  .org{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text);margin:3px 0}
+  .org .dot{width:14px;height:14px;border-radius:4px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:700;color:#fff}
+  .sidebar hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+  .bio{font-size:13.5px;color:var(--text);margin:0 0 12px}
+  .side-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .side-links li{display:flex;align-items:center;gap:10px;font-size:14px}
+  .side-links a,.side-links span{color:var(--fg)}
+  .side-links svg{width:15px;height:15px;flex:none}
+
+  /* content */
+  main{min-width:0;max-width:760px}
+  main p{color:var(--fg);font-size:16.5px;line-height:1.65;margin:0 0 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:500}
+  .btn--dark{background:var(--btn);color:var(--btn-fg)}
+  .btn--ghost{border:1px solid var(--chip);color:var(--fg)}
+  .btn:hover{text-decoration:none;opacity:.9}
+  section{scroll-margin-top:76px}
+  h1.section-title{font-size:30px;font-weight:450;letter-spacing:-.015em;margin:56px 0 10px}
+  .legend{font-size:13px;color:var(--muted);margin:0 0 8px}
+
+  .pub{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+  .pub:last-of-type{border-bottom:0}
+  .pub__media{position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#fff;
+    border:1px solid var(--line)}
+  .pub__media img,.pub__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+  .pub__media video{object-fit:cover;opacity:0;background:#000}
+  .pub__media.playing video{opacity:1}
+  .demo-badge{position:absolute;left:8px;bottom:8px;font-size:11.5px;font-weight:500;color:#fff;background:rgba(18,19,23,.72);
+    padding:2px 8px;border-radius:999px;transition:opacity .25s}
+  .pub__media.playing .demo-badge{opacity:0}
+  .year{font-size:15px;font-weight:500;color:var(--muted);margin:22px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .pub__title{font-size:17px;font-weight:500;line-height:1.35;color:var(--fg);margin:0 0 4px}
+  .pub__authors{font-size:14.5px;color:var(--text);margin:0 0 8px;line-height:1.5}
+  .pub__authors strong{color:var(--fg);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px}
+  .venue{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:3px 10px;
+    font-size:12.5px;font-weight:500;color:var(--fg);margin-bottom:10px}
+  .venue .award{color:var(--link)}
+  .venue .award::before{content:"·";color:var(--muted);margin-right:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1px solid var(--chip);border-radius:999px;padding:4px 13px;font-size:13.5px;color:var(--fg)}
+  .chip:hover{text-decoration:none;background:var(--soft)}
+
+  .rows{list-style:none;margin:0;padding:0}
+  .row{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .row:last-child{border-bottom:0}
+  .logo{width:52px;height:52px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
+  .row__date{font-size:13px;color:var(--muted);margin:2px 0 2px}
+  .row__main{font-size:15px;color:var(--fg);margin:0}
+  .row__sub{font-size:14px;color:var(--text);margin:2px 0 0}
+  .row ul{margin:8px 0 0;padding-left:18px;color:var(--text);font-size:14px}
+  .row ul li{margin:3px 0}
+
+  .honors{margin:0;padding-left:18px}
+  .honors li{margin:7px 0;font-size:15px;color:var(--fg)}
+  .honors .yr{color:var(--muted);font-size:13px;margin-left:6px}
+
+  .cv-card{margin-top:56px;border-radius:18px;background:var(--soft);padding:24px 26px;display:flex;
+    justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .cv-card h3{margin:0;font-size:20px;font-weight:500}
+  .cv-card p{margin:4px 0 0;font-size:14px;color:var(--text)}
+  footer{margin-top:36px;font-size:12.5px;color:var(--muted)}
+
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:28px;padding:24px 16px 60px}
+    .sidebar{position:static;display:grid;grid-template-columns:96px 1fr;column-gap:18px;align-items:center}
+    .avatar{width:96px;height:96px;grid-row:span 2}
+    .sidebar h2{margin:0 0 4px;font-size:24px}
+    .sidebar .rest{grid-column:1 / -1}
+    .masthead__inner{padding:0 16px;gap:18px}
+    .masthead__brand{display:none}
+    h1.section-title{font-size:26px;margin-top:44px}
+    main p{font-size:16px}
+    .pub{grid-template-columns:1fr;gap:14px}
+    .pub__media{max-width:420px}
+  }
 </style>
-</helmet>
+<script>
+  (function(){try{var t=localStorage.getItem('hp-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
 
-<div style="min-height:100vh">
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="masthead__brand" href="#about-me" style="color:var(--fg)">Homepage</a>
+    <nav>
+      <a href="#about-me">About Me</a>
+      <a href="#publications">Publications</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#education">Education</a>
+      <a href="#honors">Honors</a>
+      <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+    <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
 
-  <header style="position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(10px);background:color-mix(in srgb, var(--bg) 82%, transparent);border-bottom:1px solid var(--hair)">
-    <div style="max-width:840px;margin:0 auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px">
-      <a href="#top" style="font-family:'Lora',Georgia,serif;font-weight:600;font-size:17px;text-decoration:none;letter-spacing:-.01em">{{ name }}</a>
-      <nav style="display:flex;align-items:center;gap:22px">
-        <a href="#publications" style="font-size:13.5px;text-decoration:none;color:var(--muted)">Publications</a>
-        <a href="#cv" style="font-size:13.5px;text-decoration:none;color:var(--muted)">CV</a>
-        <a href="#contact" style="font-size:13.5px;text-decoration:none;color:var(--muted)">Contact</a>
-        <button onClick="{{ toggleTheme }}" aria-label="Toggle theme" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--surface);cursor:pointer;color:var(--fg);padding:0">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.2"></circle>
-            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"></path>
-          </svg>
-        </button>
-      </nav>
+<div class="layout">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <img class="avatar" src="images/avatar.jpg" alt="Thien-Loc Ha">
+    <div>
+      <h2>Thien-Loc Ha</h2>
+      <div class="org"><span class="dot" style="background:#d6202f">V</span>VinRobotics</div>
+      <div class="org"><span class="dot" style="background:#0a5aa8">U</span>HCMUS, VNU-HCM</div>
     </div>
-  </header>
+    <div class="rest">
+      <hr>
+      <p class="bio">Imitation learning &amp; Vision-Language-Action models for real-world robot manipulation.</p>
+      <ul class="side-links">
+        <li><svg viewBox="0 0 24 24" fill="#ea4335"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Ho Chi Minh City, Vietnam</span></li>
+        <li><svg viewBox="0 0 24 24" fill="#1a73e8"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7v10h16V7l-8 5.2z"/></svg><a href="mailto:ha.thienloc131@gmail.com">Email</a></li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><a href="https://github.com/hathienloc131" target="_blank" rel="noopener">GitHub</a></li>
+        <li><svg viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3h.1a3.1 3.1 0 0 1 2.8-1.5c3 0 3.5 2 3.5 4.5V19z"/></svg><a href="https://www.linkedin.com/in/hathienloc131/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><svg viewBox="0 0 24 24" fill="#4285f4"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2V16c0 1.9 3 4 6.8 4s6.8-2.1 6.8-4v-3.8L12 16l-6.8-3.8z"/></svg><a href="https://scholar.google.com/citations?user=kP90OkkAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><svg viewBox="0 0 24 24" fill="#5f6368"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12v1.5h8V12H8zm0 3.5V17h8v-1.5H8z"/></svg><a href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </aside>
 
-  <main id="top" style="max-width:840px;margin:0 auto;padding:56px 28px 96px">
+  <!-- ================= MAIN ================= -->
+  <main>
 
-    <!-- PROFILE -->
-    <section style="display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap">
-      <div style="flex:none;width:158px;height:188px;border-radius:12px;overflow:hidden;border:1px solid var(--border)">
-        <img src="{{ avatar }}" alt="{{ name }}" style="width:100%;height:100%;object-fit:cover;display:block">
-      </div>
-      <div style="flex:1;min-width:240px">
-        <h1 style="margin:2px 0 0;font-family:'Lora',Georgia,serif;font-weight:700;font-size:40px;letter-spacing:-.02em;line-height:1.08">{{ name }}</h1>
-        <p style="margin:11px 0 0;font-size:17px;color:var(--fg);font-weight:500">{{ title }}</p>
-        <p style="margin:4px 0 0;font-size:15.5px;color:var(--muted)">{{ lab }} · {{ university }}</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">{{ profileLinks }}</div>
+    <section id="about-me">
+      <p>Hi, I'm <strong>Thien-Loc</strong>. I'm a Foundation AI Engineer at <a href="https://vinrobotics.net" target="_blank" rel="noopener">VinRobotics</a> (Vingroup), working with <a href="https://anindex.github.io" target="_blank" rel="noopener">An Thai Le</a> and <a href="https://vienngo.github.io" target="_blank" rel="noopener">Vien Ngo</a>. Previously, I was an AI Engineer at VNG ZingPlay Game Studios, working on reinforcement learning for games.</p>
+      <p>My research focuses on <strong>imitation learning</strong> and <strong>Vision-Language-Action (VLA) models</strong> for real-world robot manipulation, with an emphasis on data-efficient learning and adaptation. I have hands-on experience taking policies from research prototypes to real robots: bimanual ALOHA, wheeled VRC2, and humanoids AgiBot A2, VRH2 and VRH3.</p>
+      <p>I received my B.Sc. in Computer Science (Advanced Program) from the University of Science, VNU-HCM in 2024, advised by <a href="https://www.clc.hcmus.edu.vn/ddien/" target="_blank" rel="noopener">Assoc. Prof. Dien Dinh</a> and <a href="https://scholar.google.com/citations?hl=en&amp;user=jECXavQAAAAJ" target="_blank" rel="noopener">Dr. Long Nguyen</a>.</p>
+      <p><strong>Open to collaborations</strong>: if these directions interest you, let's talk!</p>
+      <div class="actions">
+        <a class="btn btn--dark" href="mailto:ha.thienloc131@gmail.com">Contact me via Email</a>
+        <a class="btn btn--ghost" href="cv.pdf" target="_blank" rel="noopener">Download CV ›</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/hathienloc131/" target="_blank" rel="noopener">LinkedIn ›</a>
       </div>
     </section>
 
-    {{ aboutHtml }}
-    {{ newsHtml }}
-    {{ pubsHtml }}
-    {{ educationHtml }}
-    {{ experienceHtml }}
-    {{ awardsHtml }}
+    <!-- ---------- PUBLICATIONS ---------- -->
+    <section id="publications">
+      <h1 class="section-title">Publications</h1>
+      <p class="legend">*: equal contribution &nbsp;·&nbsp; hover a thumbnail to play the demo &nbsp;·&nbsp; full list on <a href="https://scholar.google.com/citations?user=kP90OkkAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
 
-    <!-- CV + CONTACT -->
-    <section id="cv" style="margin-top:48px;scroll-margin-top:72px">
-      <div id="contact" style="scroll-margin-top:72px;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
-        <div>
-          <h2 style="margin:0;font-family:'Lora',Georgia,serif;font-size:22px;font-weight:600">Get in touch</h2>
-          <p style="margin:6px 0 0;font-size:14.5px;color:var(--muted);max-width:42ch">{{ contactTagline }}</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a href="{{ emailLink }}" style="font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:none;padding:9px 16px;border-radius:8px;background:var(--accent);color:#fff">Email me</a>
-          <a href="{{ cvUrl }}" style="font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:none;padding:9px 16px;border-radius:8px;border:1px solid var(--border);color:var(--fg)">Download CV (PDF)</a>
+      <h2 class="year">2026</h2>
+
+      <div class="pub">
+        <a class="pub__media" href="https://retrieve2act.github.io/r2a/" target="_blank" rel="noopener">
+          <img src="images/papers/r2a.jpg" alt="R2A overview" loading="lazy">
+        </a>
+        <div class="pub__body">
+          <p class="pub__title">Retrieve to Act: Motion Primitive Graph Retrieval for Robust VLA Execution</p>
+          <p class="pub__authors">Pham Tri Quang, …, <strong>Thien-Loc Ha</strong>, …, Vien Anh Ngo</p>
+          <span class="venue">Under Review</span>
+          <div class="chips">
+            <a class="chip" href="https://arxiv.org/abs/2610.37215" target="_blank" rel="noopener">Paper</a>
+            <a class="chip" href="https://retrieve2act.github.io/r2a/" target="_blank" rel="noopener">Project Page</a>
+          </div>
         </div>
       </div>
-      <p style="text-align:center;margin:34px 0 0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--faint)">{{ footer }}</p>
+
+      <div class="pub">
+        <a class="pub__media has-video" href="https://paint-action-chunking.github.io" target="_blank" rel="noopener">
+          <img src="images/papers/paint.jpg" alt="PAINT teaser" loading="lazy">
+          <video src="images/papers/paint_demo.mp4" muted loop playsinline preload="none"></video>
+          <span class="demo-badge">▶ Demo</span>
+        </a>
+        <div class="pub__body">
+          <p class="pub__title">Start Right, Arrive Right: Asynchronous Execution via Initial Noise Selection</p>
+          <p class="pub__authors">Trong-Bao Ho*, Quang-Tan Nguyen*, <strong>Thien-Loc Ha*</strong>, Gia-Binh Nguyen, Viet-Thanh Nguyen, Long Dinh, Minh N. Vu, Duy M.H. Nguyen, An Thai Le, Ngo Anh Vien</p>
+          <span class="venue">CoRL 2026<span class="award">Spotlight at RSS 2026 Workshop on Diff4RL</span></span>
+          <div class="chips">
+            <a class="chip" href="https://arxiv.org/abs/2606.19774" target="_blank" rel="noopener">Paper</a>
+            <a class="chip" href="https://paint-action-chunking.github.io" target="_blank" rel="noopener">Project Page</a>
+            <a class="chip" href="https://github.com/htrbao/paint-action-chunking" target="_blank" rel="noopener">GitHub</a>
+            <a class="chip" href="https://drive.google.com/file/d/1C23ghPMKlvYUOMrvVq8lWYGGhtVCtMa4/view" target="_blank" rel="noopener">Video</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <a class="pub__media has-video" href="https://focavla.github.io/" target="_blank" rel="noopener">
+          <img src="images/papers/foca.jpg" alt="FOCA overview" loading="lazy">
+          <video src="images/papers/foca_demo.mp4" muted loop playsinline preload="none"></video>
+          <span class="demo-badge">▶ Demo</span>
+        </a>
+        <div class="pub__body">
+          <p class="pub__title">FOCA: Future-Oriented Conditioning for Data-Efficient Vision-Language-Action Adaptation</p>
+          <p class="pub__authors">Minh Duc Nguyen, Nghiem Tuong Diep, Gia-Binh Nguyen, Trong-Bao Ho, Doanh Le Thien, Quang-Tan Nguyen, <strong>Thien-Loc Ha</strong>, Tran Van Nhiem, Bao Thach, Tran Xuan Nhat, Tuan Anh Tran, Artur Habuda, Philip Lund Møller, Tran Nguyen Le, Daniel Sonntag, Mathias Niepert, Khoa D. Doan, Vu N. Duong, Hung Ngo, Minh N. Vu, Duy M.H. Nguyen, An Thai Le, Ngo Anh Vien</p>
+          <span class="venue">ICML 2026</span>
+          <div class="chips">
+            <a class="chip" href="https://arxiv.org/abs/2606.20867" target="_blank" rel="noopener">Paper</a>
+            <a class="chip" href="https://focavla.github.io/" target="_blank" rel="noopener">Project Page</a>
+            <a class="chip" href="https://github.com/cair-vinuni/FOCA" target="_blank" rel="noopener">GitHub</a>
+            <a class="chip" href="https://huggingface.co/collections/vrfai/foca-models" target="_blank" rel="noopener">Models</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <a class="pub__media has-video" href="https://equivla.github.io/" target="_blank" rel="noopener">
+          <img src="images/papers/equivla.jpg" alt="EquiVLA teaser" loading="lazy">
+          <video src="images/papers/equivla_demo.mp4" muted loop playsinline preload="none"></video>
+          <span class="demo-badge">▶ Demo</span>
+        </a>
+        <div class="pub__body">
+          <p class="pub__title">EquiVLA: A General Framework for Rotationally Equivariant Vision-Language-Action Models</p>
+          <p class="pub__authors"><strong>Thien-Loc Ha*</strong>, Quang-Tan Nguyen*, Trong-Bao Ho*, Long Dinh, Minh Duc Nguyen, Gia-Binh Nguyen, Pham Tri Quang, Minh N. Vu, Duy M.H. Nguyen, An Thai Le, Ngo Anh Vien</p>
+          <span class="venue">RSS 2026 Workshop on Diff4RL</span>
+          <div class="chips">
+            <a class="chip" href="https://arxiv.org/abs/2606.19784" target="_blank" rel="noopener">Paper</a>
+            <a class="chip" href="https://equivla.github.io/" target="_blank" rel="noopener">Project Page</a>
+            <a class="chip" href="https://github.com/equivla/equivla.github.io/releases/download/v1.2/EquiVLA.mp4" target="_blank" rel="noopener">Video</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <a class="pub__media has-video" href="https://clpvla.github.io/" target="_blank" rel="noopener">
+          <img src="images/papers/clp.jpg" alt="CLP overview" loading="lazy">
+          <video src="images/papers/clp_demo.mp4" muted loop playsinline preload="none"></video>
+          <span class="demo-badge">▶ Demo</span>
+        </a>
+        <div class="pub__body">
+          <p class="pub__title">Finetuning Vision-Language-Action Models Requires Fewer Layers Than You Think</p>
+          <p class="pub__authors">Gia-Binh Nguyen, Trong-Bao Ho, <strong>Thien-Loc Ha</strong>, Khoa Vo, Philip Lund Møller, Quang T. Nguyen, Long Dinh, Tuan Dam, Vu Duong, Tung M. Luu, Trung Le, Tran Nguyen Le, Minh Vu, An Thai Le, Ngan Le, Daniel Sonntag, James Zou, Jan Peters, Duy M.H. Nguyen, Ngo Anh Vien</p>
+          <span class="venue">RSS 2026 Workshop on Diff4RL</span>
+          <div class="chips">
+            <a class="chip" href="https://arxiv.org/abs/2606.20246" target="_blank" rel="noopener">Paper</a>
+            <a class="chip" href="https://clpvla.github.io/" target="_blank" rel="noopener">Project Page</a>
+            <a class="chip" href="https://github.com/jibby2803/CLP_VLA" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="year">2024</h2>
+
+      <div class="pub">
+        <a class="pub__media" href="https://github.com/ToTuanAn/AICityChallenge2024_Track2" target="_blank" rel="noopener">
+          <img src="images/papers/aicity.jpg" alt="Traffic video description pipeline" loading="lazy">
+        </a>
+        <div class="pub__body">
+          <p class="pub__title">Multi-perspective Traffic Video Description Model with Fine-grained Refinement Approach</p>
+          <p class="pub__authors">Tuan-An To*, Minh-Nam Tran*, Trong-Bao Ho*, <strong>Thien-Loc Ha*</strong>, Quang-Tan Nguyen*, Hoang-Chau Luong, Thanh-Duy Cao, Minh-Triet Tran</p>
+          <span class="venue">CVPR 2024 Workshop (AI City Challenge)</span>
+          <div class="chips">
+            <a class="chip" href="https://openaccess.thecvf.com/content/CVPR2024W/AICity/papers/To_Multi-perspective_Traffic_Video_Description_Model_with_Fine-grained_Refinement_Approach_CVPRW_2024_paper.pdf" target="_blank" rel="noopener">Paper</a>
+            <a class="chip" href="https://github.com/ToTuanAn/AICityChallenge2024_Track2" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <a class="pub__media" href="https://github.com/hathienloc131/auto-graph-of-thoughts" target="_blank" rel="noopener">
+          <img src="images/papers/autogot.jpg" alt="Auto Graph of Thoughts architecture" loading="lazy">
+        </a>
+        <div class="pub__body">
+          <p class="pub__title">Auto Graph of Thoughts: A Hands-free and Cost Effective Method for using Graph of Thoughts</p>
+          <p class="pub__authors"><strong>Thien-Loc Ha*</strong>, Trong-Bao Ho*, Long Nguyen, Dien Dinh</p>
+          <span class="venue">ICCTA 2024</span>
+          <div class="chips">
+            <a class="chip" href="https://dl.acm.org/doi/pdf/10.1145/3674558.3674574" target="_blank" rel="noopener">Paper</a>
+            <a class="chip" href="https://github.com/hathienloc131/auto-graph-of-thoughts" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- ---------- EXPERIENCES ---------- -->
+    <section id="experiences">
+      <h1 class="section-title">Experiences</h1>
+      <ul class="rows">
+        <li class="row">
+          <div class="logo" style="background:#d6202f">Vin</div>
+          <div>
+            <p class="row__date">2025.06 - Now</p>
+            <p class="row__main">Foundation AI Engineer at <a href="https://vinrobotics.net" target="_blank" rel="noopener">VinRobotics</a> (Vingroup), Ho Chi Minh City, Vietnam</p>
+            <ul>
+              <li>Developed <strong>EquiVLA</strong>, an SO(2)-equivariant VLA: LIBERO success 78.1% → 92.6%, real-robot Mobile ALOHA 54% → 72%.</li>
+              <li>Delivered VLA-based manipulation use cases from research prototypes to pilot trials on the factory floor.</li>
+              <li>Built data collection, processing and deployment pipelines for imitation-learning / VLA policies on real robots.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="row">
+          <div class="logo" style="background:#f26722">VNG</div>
+          <div>
+            <p class="row__date">2023.12 - 2025.06</p>
+            <p class="row__main">AI Engineer at VNG Corporation (ZingPlay Game Studios), Ho Chi Minh City, Vietnam</p>
+            <ul>
+              <li>PPO-based RL agent for a Match-3 game with reward shaping; constraint programming for automated level design.</li>
+              <li>Multilingual RAG chatbot cutting Customer Service workload by 40%; internal AI tools (exam grading, moderation, localization).</li>
+            </ul>
+          </div>
+        </li>
+        <li class="row">
+          <div class="logo" style="background:#f26722">VNG</div>
+          <div>
+            <p class="row__date">2023.03 - 2023.12</p>
+            <p class="row__main">AI Engineer Intern at VNG Corporation (ZingPlay Game Studios)</p>
+            <p class="row__sub">PPO agent for a racing game, exported to ONNX for on-device mobile inference.</p>
+          </div>
+        </li>
+        <li class="row">
+          <div class="logo" style="background:#0a5aa8">CLC</div>
+          <div>
+            <p class="row__date">2022.08 - 2024.11</p>
+            <p class="row__main">Student Researcher at Computational Linguistics Center, University of Science, VNU-HCM</p>
+            <p class="row__sub">Advisors: <a href="https://www.clc.hcmus.edu.vn/ddien/" target="_blank" rel="noopener">Assoc. Prof. Dien Dinh</a> and <a href="https://scholar.google.com/citations?hl=en&amp;user=jECXavQAAAAJ" target="_blank" rel="noopener">Dr. Long Nguyen</a> · Prompting strategies for LLMs; text-to-code.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ---------- EDUCATION ---------- -->
+    <section id="education">
+      <h1 class="section-title">Education</h1>
+      <ul class="rows">
+        <li class="row">
+          <div class="logo" style="background:#0a5aa8">US</div>
+          <div>
+            <p class="row__date">2020.09 - 2024.11</p>
+            <p class="row__main">B.Sc. in Computer Science (Advanced Program in Computer Science), <a href="https://en.hcmus.edu.vn" target="_blank" rel="noopener">University of Science, VNU-HCM</a></p>
+            <p class="row__sub">GPA: 8.7 / 10</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ---------- HONORS ---------- -->
+    <section id="honors">
+      <h1 class="section-title">Honors and Awards</h1>
+      <ul class="honors">
+        <li>Consolation Prize (<strong>7th / 780 teams</strong>), AI Challenge HCMC <span class="yr">2024</span></li>
+        <li>Third Prize (<strong>3rd / 44 teams</strong>), Digital Empowerment Track, AngelHack HCMC <span class="yr">2024</span></li>
+        <li>Second Prize, HCMC Mathematics Competition for Excellent Grade-12 Students <span class="yr">2020</span></li>
+        <li>Silver Medal in Mathematics, 5th April Olympic Competition, HCMC <span class="yr">2019</span></li>
+        <li>Bronze Medal in Mathematics, 4th April Olympic Competition, HCMC <span class="yr">2018</span></li>
+      </ul>
+    </section>
+
+    <div class="cv-card" id="cv">
+      <div>
+        <h3>Curriculum Vitae</h3>
+        <p>Full CV with publications, experience and skills.</p>
+      </div>
+      <a class="btn btn--dark" href="cv.pdf" target="_blank" rel="noopener">View CV (PDF) →</a>
+    </div>
+
+    <footer>© 2026 Thien-Loc Ha · Last updated November 2026</footer>
   </main>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  state = { dark: false, content: null };
 
-  componentDidMount() {
-    let pref = null;
-    try { pref = localStorage.getItem('hp-theme'); } catch (e) {}
-    if (!pref && window.matchMedia) {
-      pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    const dark = pref === 'dark';
-    this.applyTheme(dark);
-    this.setState({ dark });
-
-    fetch('./content.json')
-      .then(r => r.json())
-      .then(content => this.setState({ content }));
+<script>
+  document.getElementById('theme-btn').addEventListener('click', function(){
+    var root = document.documentElement;
+    var cur = root.getAttribute('data-theme') ||
+      (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('hp-theme', next); } catch (e) {}
+  });
+  document.querySelectorAll('.pub__media.has-video').forEach(function(m){
+    var v = m.querySelector('video');
+    var play = function(){ m.classList.add('playing'); var p = v.play(); if (p) p.catch(function(){}); };
+    var stop = function(){ m.classList.remove('playing'); v.pause(); };
+    m.addEventListener('mouseenter', play); m.addEventListener('mouseleave', stop);
+    m.addEventListener('focus', play); m.addEventListener('blur', stop);
+  });
+  if (window.matchMedia && matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var m = e.target, v = m.querySelector('video');
+      if (e.isIntersecting) { m.classList.add('playing'); var p = v.play(); if (p) p.catch(function(){}); }
+      else { m.classList.remove('playing'); v.pause(); }
+    }); }, { threshold: 0.6 });
+    document.querySelectorAll('.pub__media.has-video').forEach(function(m){ io.observe(m); });
   }
-
-  applyTheme(dark) {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  }
-
-  h(tag, props, ...children) {
-    return React.createElement(tag, props, ...children);
-  }
-
-  /* ---- profile links ---- */
-  buildProfileLinks(links) {
-    const style = 'display:inline-flex;align-items:center;gap:6px;font-family:\'IBM Plex Mono\',monospace;font-size:12.5px;text-decoration:none;padding:6px 11px;border:1px solid var(--border);border-radius:7px;color:var(--muted)';
-    return links
-      .filter(l => l.visible !== false)
-      .map((l, i) => this.h('a', { key: i, href: l.href, style: this.css(style) }, l.label));
-  }
-
-  /* ---- about ---- */
-  buildAbout(about) {
-    if (about.visible === false) return null;
-    const paras = about.paragraphs.map((p, i) =>
-      this.h('p', { key: i, style: { margin: '0 0 14px' }, dangerouslySetInnerHTML: { __html: p } })
-    );
-    return this.h('section', { style: { marginTop: '52px' } },
-      this.h('h2', { style: this.sectionTitle() }, 'About'),
-      this.h('div', { style: { fontSize: '17px', lineHeight: '1.72', color: 'var(--fg)', maxWidth: '64ch' } }, ...paras)
-    );
-  }
-
-  /* ---- news ---- */
-  buildNews(news) {
-    if (news.visible === false) return null;
-    const items = news.items
-      .filter(n => n.visible !== false)
-      .map((n, i) => this.h('li', {
-        key: i,
-        style: { display:'flex', gap:'18px', fontSize:'16px', lineHeight:'1.55' }
-      },
-        this.h('span', { style: { flex:'none', width:'74px', fontFamily:'\'IBM Plex Mono\',monospace', fontSize:'13px', color:'var(--faint)', paddingTop:'1px' } }, n.date),
-        this.h('span', { style: { color:'var(--fg)' }, dangerouslySetInnerHTML: { __html: n.text } })
-      ));
-    return this.h('section', { style: { marginTop:'48px' } },
-      this.h('h2', { style: { fontFamily:'\'IBM Plex Mono\',monospace', fontSize:'12px', fontWeight:500, letterSpacing:'.14em', textTransform:'uppercase', color:'var(--accent)', margin:'0 0 16px' } }, 'News'),
-      this.h('ul', { style: { listStyle:'none', margin:'0', padding:'0', display:'flex', flexDirection:'column', gap:'11px' } }, ...items)
-    );
-  }
-
-  sectionTitle() {
-    return { fontFamily: '\'IBM Plex Mono\',monospace', fontSize: '12px', fontWeight: 500, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--accent)', margin: '0 0 16px' };
-  }
-
-  /* ---- publications ---- */
-  buildAuthors(authors) {
-    return authors.map((a, i) => {
-      const comma = i < authors.length - 1 ? ', ' : '';
-      const nameEl = a.self
-        ? this.h('strong', { key: 'n', style: { color:'var(--fg)', fontWeight:600 } }, a.name)
-        : a.name;
-      const eqEl = a.equal ? this.h('span', { key: 'eq', style: { color:'var(--accent)' } }, '*') : null;
-      return this.h(React.Fragment, { key: i }, nameEl, eqEl, comma);
-    });
-  }
-
-  buildPubLinks(links) {
-    const labels = { pdf:'PDF', arxiv:'arXiv', code:'Code', bibtex:'BibTeX' };
-    return Object.entries(links).map(([k, url], i) =>
-      this.h('a', {
-        key: i, href: url,
-        style: { fontFamily:'\'IBM Plex Mono\',monospace', fontSize:'11.5px', textDecoration:'none', padding:'3px 9px', border:'1px solid var(--border)', borderRadius:'6px', color:'var(--muted)' }
-      }, labels[k] || k)
-    );
-  }
-
-  buildPubs(publications, scholarLink) {
-    if (publications.visible === false) return null;
-    const pubs = publications.items.filter(p => p.visible !== false);
-    const last = pubs.length - 1;
-    const articles = pubs.map((p, i) => this.h('article', {
-      key: i,
-      style: { padding:'22px 0', borderTop:'1px solid var(--hair)', ...(i === last ? { borderBottom:'1px solid var(--hair)' } : {}) }
-    },
-      this.h('div', { style: { flex:'1' } },
-        this.h('h3', { style: { margin:'0 0 6px', fontFamily:'\'Lora\',Georgia,serif', fontSize:'20px', fontWeight:600, lineHeight:'1.28', letterSpacing:'-.01em' } }, p.title),
-        this.h('p', { style: { margin:'0 0 3px', fontSize:'15px', color:'var(--muted)', lineHeight:'1.5' } }, ...this.buildAuthors(p.authors)),
-        this.h('p', { style: { margin:'0 0 10px', fontSize:'15px', color:'var(--muted)' } },
-          this.h('em', { style: { fontStyle:'italic' } }, p.venue), ', ' + p.year
-        ),
-        this.h('div', { style: { display:'flex', flexWrap:'wrap', gap:'7px' } }, ...this.buildPubLinks(p.links))
-      )
-    ));
-    return this.h('section', { id: 'publications', style: { marginTop:'48px', scrollMarginTop:'72px' } },
-      this.h('div', { style: { display:'flex', alignItems:'baseline', justifyContent:'space-between', gap:'16px', marginBottom:'8px' } },
-        this.h('h2', { style: { ...this.sectionTitle(), margin: '0' } }, 'Publications'),
-        this.h('a', { href: scholarLink, style: { fontFamily:'\'IBM Plex Mono\',monospace', fontSize:'12px', textDecoration:'none', color:'var(--faint)' } }, 'full list on Scholar →')
-      ),
-      this.h('p', { style: { fontSize:'13px', color:'var(--faint)', margin:'0 0 4px' } },
-        this.h('span', { style: { color:'var(--accent)' } }, '*'), ' denotes equal contribution.'
-      ),
-      this.h('div', { style: { display:'flex', flexDirection:'column' } }, ...articles)
-    );
-  }
-
-  /* ---- education / experience ---- */
-  buildList(section, label, fields) {
-    if (section.visible === false) return null;
-    const items = section.items
-      .filter(item => item.visible !== false)
-      .map((item, i) => this.h('li', { key: i },
-        this.h('p', { style: { margin:'0', fontSize:'16px', fontWeight:600, lineHeight:'1.4' } }, item[fields[0]]),
-        this.h('p', { style: { margin:'2px 0 0', fontSize:'15px', color:'var(--muted)' } }, item[fields[1]]),
-        this.h('p', { style: { margin:'1px 0 0', fontFamily:'\'IBM Plex Mono\',monospace', fontSize:'13px', color:'var(--faint)' } }, item[fields[2]])
-      ));
-    return this.h('section', { style: { marginTop:'48px' } },
-      this.h('h2', { style: this.sectionTitle() }, label),
-      this.h('ul', { style: { listStyle:'none', margin:'0', padding:'0', display:'flex', flexDirection:'column', gap:'16px' } }, ...items)
-    );
-  }
-
-  /* ---- awards ---- */
-  buildAwards(awards) {
-    if (awards.visible === false) return null;
-    const items = awards.items
-      .filter(a => a.visible !== false)
-      .map((a, i) => this.h('li', {
-        key: i,
-        style: { display:'flex', gap:'18px', fontSize:'16px', lineHeight:'1.5' }
-      },
-        this.h('span', { style: { flex:'none', width:'74px', fontFamily:'\'IBM Plex Mono\',monospace', fontSize:'13px', color:'var(--faint)' } }, a.year),
-        this.h('span', null, a.text)
-      ));
-    return this.h('section', { style: { marginTop:'48px' } },
-      this.h('h2', { style: this.sectionTitle() }, 'Awards'),
-      this.h('ul', { style: { listStyle:'none', margin:'0', padding:'0', display:'flex', flexDirection:'column', gap:'10px' } }, ...items)
-    );
-  }
-
-  /* parse inline CSS string → React style object */
-  css(str) {
-    const o = {};
-    str.split(';').forEach(d => {
-      const i = d.indexOf(':');
-      if (i < 0) return;
-      const prop = d.slice(0, i).trim().replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-      o[prop] = d.slice(i + 1).trim();
-    });
-    return o;
-  }
-
-  renderVals() {
-    const c = this.state.content;
-    if (!c) return { toggleTheme: () => {} };
-
-    const p = c.profile;
-    const scholarLink = (p.links.find(l => l.label === 'Scholar') || {}).href || '#';
-    return {
-      toggleTheme: () => {
-        const dark = !this.state.dark;
-        this.applyTheme(dark);
-        try { localStorage.setItem('hp-theme', dark ? 'dark' : 'light'); } catch (e) {}
-        this.setState({ dark });
-      },
-      name:           p.name,
-      avatar:         p.avatar,
-      title:          p.title,
-      lab:            p.team,
-      university:     p.affiliation,
-      profileLinks:   this.buildProfileLinks(p.links),
-      scholarLink,
-      aboutHtml:      this.buildAbout(c.about),
-      newsHtml:       this.buildNews(c.news),
-      pubsHtml:       this.buildPubs(c.publications, scholarLink),
-      educationHtml:  this.buildList(c.education,  'Education',  ['degree', 'institution', 'period']),
-      experienceHtml: this.buildList(c.experience, 'Experience', ['role',   'org',         'period']),
-      awardsHtml:     this.buildAwards(c.awards),
-      contactTagline: c.contact.tagline,
-      cvUrl:          c.contact.cv_url,
-      footer:         c.footer,
-    };
-  }
-}
 </script>
 </body>
 </html>
